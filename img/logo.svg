@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="KillPic">
+  <!-- Logo "Visor" de KillPic: mismo trazado que KillpicIcon en Theme.swift (cuadrícula 64x64) -->
+  <rect x="0.5" y="0.5" width="63" height="63" rx="15" fill="#18181B" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <path d="M14 23 L14 17 Q14 14 17 14 L23 14 M41 14 L47 14 Q50 14 50 17 L50 23 M50 41 L50 47 Q50 50 47 50 L41 50 M23 50 L17 50 Q14 50 14 47 L14 41"
+        fill="none" stroke="#9B87FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41 23 L23 41" fill="none" stroke="#F4F4F1" stroke-width="4" stroke-linecap="round"/>
+</svg>
