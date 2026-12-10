@@ -1,0 +1,50 @@
+# Sube la web de KillPic por SFTP al servidor (IONOS) en cada push a main.
+# Es HTML estático: no hay que compilar nada.
+# También se puede lanzar a mano desde GitHub: Actions → Publicar en el servidor → Run workflow.
+#
+# Configuración en GitHub (repo → Settings → Secrets and variables → Actions):
+#   Secrets:   SFTP_HOST, SFTP_USER, SFTP_PASSWORD
+#   Variables: SFTP_DIR  (carpeta del subdominio vista por el usuario SFTP; "/" si el usuario ya entra en ella)
+# Mientras SFTP_DIR no exista, el workflow no hace nada (no falla).
+
+name: Publicar en el servidor
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Si llegan dos pushes seguidos, solo se publica el último
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: vars.SFTP_DIR != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Instalar lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Subir la web por SFTP
+        env:
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_DIR: ${{ vars.SFTP_DIR }}
+        run: |
+          lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST:22" -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 3;
+            set net:timeout 30;
+            mirror --reverse --only-newer --parallel=4 --verbose \
+              --exclude-glob .git/ --exclude-glob .github/ \
+              --exclude-glob .DS_Store --exclude-glob .nojekyll --exclude-glob .gitignore \
+              ./ '$SFTP_DIR';
+            bye
+          "
