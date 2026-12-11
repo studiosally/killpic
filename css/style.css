@@ -79,6 +79,30 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .btn-store svg { width: 20px; height: 20px; fill: currentColor; }
 .hint { display: block; margin-top: 12px; font-size: 14px; color: var(--muted); }
 
+/* Capturas en marco de iPhone */
+.shots {
+  display: flex; justify-content: center; align-items: flex-end;
+  margin: 56px auto 0; padding: 0 8px;
+}
+.phone {
+  margin: 0; flex: none; width: 250px;
+  padding: 9px; border-radius: 44px;
+  background: #1c1c20; border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+.phone img { display: block; width: 100%; height: auto; border-radius: 35px; }
+.phone--main { position: relative; z-index: 2; width: 280px; box-shadow: 0 40px 90px -20px rgba(155, 135, 255, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.6); }
+.phone--side { opacity: 0.92; margin-bottom: 28px; }
+.phone--side:first-child { transform: rotate(-6deg); margin-right: -50px; }
+.phone--side:last-child { transform: rotate(6deg); margin-left: -50px; }
+@media (max-width: 720px) {
+  .phone { width: 46vw; max-width: 220px; border-radius: 34px; padding: 7px; }
+  .phone img { border-radius: 27px; }
+  .phone--main { width: 52vw; max-width: 250px; }
+  .phone--side:first-child { margin-right: -28vw; }
+  .phone--side:last-child { margin-left: -28vw; }
+}
+
 section { padding: 40px 0; }
 .section-title { font-size: clamp(26px, 4vw, 34px); font-weight: 600; letter-spacing: -0.03em; margin: 0 0 8px; }
 .section-sub { color: var(--muted); margin: 0 0 28px; max-width: 640px; }
