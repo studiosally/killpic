@@ -52,6 +52,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .nav { display: flex; gap: 20px; font-size: 15px; }
 .nav a { color: var(--muted); text-decoration: none; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--text); }
+.nav .lang {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--text);
+  padding: 2px 10px; border: 1px solid var(--stroke); border-radius: 999px;
+}
+.nav .lang:hover { border-color: var(--accent); }
 
 /* Portada */
 .hero { text-align: center; padding: 56px 0 72px; }
