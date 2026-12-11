@@ -75,6 +75,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   display: inline-block; padding: 16px 28px; border-radius: 999px;
   background: var(--accent); color: var(--ink); font-weight: 600; text-decoration: none;
 }
+.btn-store { display: inline-flex; align-items: center; gap: 10px; }
+.btn-store svg { width: 20px; height: 20px; fill: currentColor; }
 .hint { display: block; margin-top: 12px; font-size: 14px; color: var(--muted); }
 
 section { padding: 40px 0; }
