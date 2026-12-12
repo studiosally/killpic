@@ -188,13 +188,15 @@ details p { margin: 0 0 10px; }
 
 /* Pie */
 .site-footer { border-top: 1px solid var(--stroke); padding: 28px 0 40px; margin-top: 24px; font-size: 14px; color: var(--muted); }
-/* Una sola columna, todo centrado. */
-.site-footer .wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
-.site-footer nav { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+.site-footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 .site-footer a { color: var(--muted); text-decoration: none; }
 .site-footer a:hover { color: var(--text); }
 
 @media (max-width: 560px) {
+  /* Footer en móvil: una sola columna, todo centrado y un enlace por fila. */
+  .site-footer .wrap { flex-direction: column; justify-content: center; gap: 16px; text-align: center; }
+  .site-footer nav { flex-direction: column; align-items: center; gap: 4px; }
   body { font-size: 16px; }
   .nav { gap: 14px; font-size: 14px; }
   .hero { padding: 32px 0 48px; }
